@@ -1,0 +1,15 @@
+{
+  "_comment": "유니티에서 추출한 .glb 파일을 assets/models/ 폴더에 넣은 뒤, 해당 항목을 true로 변경하면 3D GLB 모델이 자동 로드됩니다. false일 때는 404 에러 없이 2D 3D-Perspective 틸트 뷰어로 즉시 폴백됩니다.",
+  "models": {
+    "wanderer": false,
+    "sword-basic": false,
+    "boss": false,
+    "sword-abyss": false
+  },
+  "paths": {
+    "wanderer": "assets/models/wanderer.glb",
+    "sword-basic": "assets/models/sword-basic.glb",
+    "boss": "assets/models/boss.glb",
+    "sword-abyss": "assets/models/sword-abyss.glb"
+  }
+}
