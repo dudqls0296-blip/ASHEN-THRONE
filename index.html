@@ -3,587 +3,285 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASHEN THRONE — Official Site</title>
-  <meta name="description" content="왕은 사라졌고, 왕좌는 침묵했다. Unity 3D 다크 판타지 액션 RPG ASHEN THRONE 공식 시네마틱 쇼케이스." />
-  <meta name="theme-color" content="#040406" />
-
-  <!-- Typography: Cinzel (Display), Noto Serif KR (Editorial KR), Pretendard (Specs/UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+KR:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-
+  <title>ASHEN THRONE — Dark Fantasy Action</title>
+  <meta name="description" content="불이 꺼진 왕국, 침묵한 왕좌로 향하라. 잿빛 왕좌 — Unity 6 HDRP 다크 판타지 액션, 인덕대학교 2026 졸업작품." />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta property="og:title" content="ASHEN THRONE" />
+  <meta property="og:description" content="불이 꺼진 왕국, 침묵한 왕좌로 향하라. Unity 6 HDRP 다크 판타지 액션." />
+  <meta property="og:image" content="https://dudqls0296-blip.github.io/ASHEN-THRONE/assets/img/key-shadowfang.jpg" />
+  <meta property="og:url" content="https://dudqls0296-blip.github.io/ASHEN-THRONE/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="fonts-ko.css" />
+  <link rel="stylesheet" href="early.css" />
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Three.js ESM Import Map (Zero Build Tools, GitHub Pages Ready) -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
+  <link rel="stylesheet" href="launch.css" />
+  <script>
+    /* F5 always lands on the title screen: no restored scroll, no #section jump */
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+    addEventListener('load', () => window.scrollTo(0, 0));
+    addEventListener('pageshow', () => window.scrollTo(0, 0));
   </script>
-
-  <!-- Lenis Smooth Scroll & GSAP + ScrollTrigger CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
-  <!-- Fixed 3D WebGL Gothic Cathedral & UnrealBloomPass Layer -->
-  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
-
-  <!-- Fixed Cinematic Film Grain & Deep Radial Vignette Overlays -->
-  <div class="cinema-grain" aria-hidden="true"></div>
-  <div class="cinema-vignette" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════════════════
-       01. PRELOADER — HAIRLINE & EMBER KINDLING
-  ═══════════════════════════════════════════════════════ -->
-  <div id="preloader" role="status" aria-live="polite">
-    <div class="preloader-stage">
-      <div class="preloader-logo" id="preloaderLogo">ASHEN THRONE</div>
-      <div class="preloader-line-wrap">
-        <div class="preloader-line-fill" id="preloaderBar"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sigil" viewBox="0 0 64 64"><path d="M32 3 61 32 32 61 3 32Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M32 11 53 32 32 53 11 32Z" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/><path d="M22 40h20M24 40V27l3 4 2-7 3 5 3-5 2 7 3-4v13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="32" cy="46" r="1.6" fill="#e2763a"/></symbol>
+    <symbol id="rule" viewBox="0 0 240 12"><path d="M0 6h100M140 6h100" stroke="currentColor" stroke-width=".8"/><path d="M106 6l4-4 4 4-4 4zM126 6l4-4 4 4-4 4z" fill="currentColor" opacity=".55"/><path d="M114 6l6-6 6 6-6 6z" fill="none" stroke="currentColor"/><circle cx="120" cy="6" r="1.5" fill="#e2763a"/></symbol>
+  </svg>
+  <div id="preloader">
+    <canvas id="preloaderCanvas"></canvas>
+    <div class="preloader-inner">
+      <div class="preloader-logo-wrap">
+        <div class="preloader-logo">
+          <span class="pl-logo-main">ASHEN</span>
+          <span class="pl-logo-sub">THRONE</span>
+        </div>
+        <div class="preloader-logo-glow"></div>
       </div>
-      <div class="preloader-readout">
-        <span class="preloader-label">VALDENMOOR</span>
-        <span class="preloader-pct" id="preloaderPercent">00</span>
+      <div class="preloader-gauge-wrap">
+        <div class="preloader-track"><div class="preloader-bar" id="preloaderBar"></div></div>
+        <div class="preloader-meta">
+          <span class="preloader-label" id="preloaderLabel">불러오는 중</span>
+          <span class="preloader-percent" id="preloaderPercent">0%</span>
+        </div>
       </div>
+      <p class="preloader-tip" id="preloaderTip">TIP — 가드를 올린 직후 0.25초, 그 찰나에 들어온 검격은 튕겨낼 수 있다.</p>
     </div>
   </div>
 
-  <!-- Minimal Architectural Navigation -->
-  <header id="navbar">
-    <div class="nav-shell">
-      <a href="#hero" class="nav-brand">ASHEN THRONE</a>
+  <nav id="navbar"><div class="nav-inner">
+    <a href="#hero" class="nav-logo"><span class="logo-main">ASHEN</span><span class="logo-sub">THRONE</span></a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#trailer">트레일러</a></li>
+      <li><a href="#gameplay">게임플레이</a></li>
+      <li><a href="#character">캐릭터</a></li>
+      <li><a href="#armory">무기고</a></li>
+      <li><a href="#media">미디어</a></li>
+    </ul>
+    <button type="button" class="x-btn x-btn--sm x-btn--ember x-nav-cta" data-trailer><span>트레일러 보기</span></button>
+  </div></nav>
 
-      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
-        <a href="#world" class="nav-item">WORLD</a>
-        <a href="#protagonist" class="nav-item">WANDERER</a>
-        <a href="#boss" class="nav-item">ABYSS</a>
-        <a href="#combat" class="nav-item">SYSTEMS</a>
-        <a href="#trailer" class="nav-item">TRAILER</a>
-        <a href="#credits" class="nav-item">CREDITS</a>
-      </nav>
-
-      <button type="button" class="nav-burger" id="navBurger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
-        <span></span>
-        <span></span>
-      </button>
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"><img src="assets/img/key-shadowfang.jpg" alt="Shadowfang" class="hero-bg-img" id="heroBgImg" /><div class="hero-overlay"></div><div class="hero-vignette"></div></div>
+    <canvas id="particleCanvas"></canvas>
+    <canvas id="rainCanvas"></canvas>
+    <div class="hero-content">
+      <h1 class="hero-title" data-reveal>
+        <div class="hero-title-glow"></div>
+        <span class="title-line title-main">ASHEN</span>
+        <span class="title-line title-sub">THRONE</span>
+      </h1>
+      <div class="hero-divider" data-reveal></div>
+      <p class="hero-tagline" data-reveal>불이 꺼진 왕국, 침묵한 왕좌로 향하라.</p>
+      <div class="hero-buttons" data-reveal>
+        <button type="button" class="x-btn x-btn--ember" data-trailer><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg><span>트레일러 보기</span></button>
+        <a class="x-btn" href="#about"><span>게임 소개</span></a>
+      </div>
+      <p class="x-hero-meta" data-reveal>PC &nbsp;·&nbsp; 2026 출시 예정</p>
     </div>
-  </header>
+    <button type="button" class="hero-blade" data-studio="abyssSword" aria-label="섀도우팽을 3D로 돌려 보기"><span class="hero-blade-tag"><i></i>클릭해서 돌려 보기</span></button>
+    <div class="scroll-indicator"><div class="scroll-line"></div></div>
+  </section>
 
-  <main id="mainContent">
-    <!-- ═══════════════════════════════════════════════════════
-         02. HERO (100vh · 70s~88s BONFIRE LOOP · MINIMAL EDITORIAL)
-    ═══════════════════════════════════════════════════════ -->
-    <section id="hero" class="hero" data-tone="hero">
-      <div class="hero-video-layer" aria-hidden="true">
-        <video
-          id="heroVideo"
-          class="hero-video"
-          src="assets/trailer-full.mp4"
-          muted
-          playsinline
-          autoplay
-          preload="auto"
-          data-loop-start="70"
-          data-loop-end="88"
-        ></video>
-        <div class="hero-shade"></div>
-      </div>
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about" class="x-sec x-intro">
+    <h2 class="x-h2 rv">불이 꺼진 왕국</h2>
+    <p class="x-lead rv">단 하나의 불꽃이 왕관을 씌웠던 왕국, 발덴무어. <br/>불꽃이 꺼지자 왕은 사라지고 왕좌는 침묵했다.</p>
+  </section>
 
-      <div class="hero-bottom container">
-        <p class="hero-kicker hero-in">DARK FANTASY ACTION RPG</p>
-        <h1 class="hero-title hero-in">ASHEN THRONE</h1>
-        <div class="hero-rule hero-in" aria-hidden="true"></div>
-        <div class="hero-cta-row hero-in">
-          <button type="button" class="cta-line cta-line-primary" id="heroWatchTrailerBtn">
-            <span aria-hidden="true">&#9654;</span>
-            <span>WATCH TRAILER</span>
-          </button>
-          <a href="#demo-download" class="cta-line">
-            <span>PLAY DEMO (PC)</span>
-          </a>
-        </div>
-      </div>
+  <!-- ═══ TRAILER ═══ -->
+  <section id="trailer" class="x-sec x-trailer">
+    <header class="x-head rv"><p class="x-label">Official Trailer</p><h2 class="x-h2">공식 트레일러</h2></header>
+    <button type="button" class="x-player rv" data-trailer aria-label="공식 트레일러 재생">
+      <img src="assets/shots/trailer-title.jpg" alt="ASHEN THRONE 트레일러 타이틀 화면" />
+      <span class="x-player-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg></span>
+      <span class="x-player-cap">공식 트레일러 · 01:30</span>
+    </button>
+  </section>
 
-      <div class="hero-scroll" aria-hidden="true">
-        <span class="hero-scroll-text">SCROLL</span>
-        <span class="hero-scroll-hairline"></span>
-      </div>
-    </section>
+  <!-- ═══ GAMEPLAY ═══ -->
+  <section id="gameplay" class="x-sec x-feats">
+    <header class="x-head rv"><p class="x-label">Gameplay</p><h2 class="x-h2">재 속에서 다시 일어서라</h2></header>
+    <article class="x-feat">
+      <div class="x-feat-media rv"><video muted loop playsinline preload="none" poster="assets/img/loop-parry.jpg"><source src="assets/video/loop-parry.mp4" type="video/mp4" /></video></div>
+      <div class="x-feat-copy rv"><p class="x-label">Parry</p><h3 class="x-h3">0.25초, 찰나를 베어라</h3><p>가드를 올린 직후 0.25초. 그 순간 들어온 검격은 튕겨낼 수 있다. 패리는 보스의 체간을 깎고, 무너진 체간은 반격의 틈이 된다.</p></div>
+    </article>
+    <article class="x-feat x-feat--rev">
+      <div class="x-feat-media rv"><video muted loop playsinline preload="none" poster="assets/img/loop-stamina.jpg"><source src="assets/video/loop-stamina.mp4" type="video/mp4" /></video></div>
+      <div class="x-feat-copy rv"><p class="x-label">Stamina</p><h3 class="x-h3">모든 움직임에는 대가가 있다</h3><p>구르기도, 가드도, 공격도 스태미나를 쓴다. 바닥까지 쓰면 1.2초 동안 무방비가 된다. 공격과 회피의 균형이 생사를 가른다.</p></div>
+    </article>
+    <article class="x-feat">
+      <div class="x-feat-media rv"><video muted loop playsinline preload="none" poster="assets/img/loop-bossai.jpg"><source src="assets/video/loop-bossai.mp4" type="video/mp4" /></video></div>
+      <div class="x-feat-copy rv"><p class="x-label">Boss</p><h3 class="x-h3">읽고, 견디고, 무너뜨려라</h3><p>심연의 기사는 거리와 체력을 읽고 열두 가지 검격 중 하나를 고른다. 체력이 절반 아래로 떨어지는 순간, 갑주가 불타오르며 더 빠르고 거칠어진다.</p></div>
+    </article>
+    <article class="x-feat x-feat--rev">
+      <div class="x-feat-media rv"><video muted loop playsinline preload="none" poster="assets/img/loop-bonfire.jpg"><source src="assets/video/loop-bonfire.mp4" type="video/mp4" /></video></div>
+      <div class="x-feat-copy rv"><p class="x-label">Bonfire</p><h3 class="x-h3">쉬어라, 그리고 돌아가라</h3><p>모닥불 곁에서 쉬면 불씨 플라스크가 다시 채워진다. 죽음은 끝이 아니다. 다시 불을 지피고, 다시 일어서라.</p></div>
+    </article>
+  </section>
 
-    <!-- ═══════════════════════════════════════════════════════
-         03. WORLD — RUINS OF VALDENMOOR (FULLSCREEN EDITORIAL)
-    ═══════════════════════════════════════════════════════ -->
-    <section id="world" class="section world" data-tone="world">
-      <div class="container world-editorial">
-        <div class="chapter-tag world-line">CHAPTER I &mdash; RUINS OF VALDENMOOR</div>
-
-        <h2 class="world-manifesto">
-          <span class="world-line">왕은 사라졌고,</span>
-          <span class="world-line world-line-gold">왕좌는 침묵했다.</span>
-        </h2>
-
-        <div class="hairline-sep world-line"></div>
-
-        <div class="world-verses">
-          <p class="world-line">불멸의 성채 발덴무어는 이름 없는 재앙과 함께 단 하룻밤 만에 재로 무너져 내렸다.</p>
-          <p class="world-line">안개가 고인 회랑 끝, 하늘을 찌르는 검은 첨탑 아래에는 꺼져가는 잔불과 주인을 잃은 옥좌만이 남아 있다.</p>
-          <p class="world-line">이름 없는 방랑 기사는 오직 철제 대검 하나를 짊어진 채, 침묵의 수호자가 기다리는 심연으로 걸어 들어간다.</p>
-        </div>
-
-        <div class="world-ledger world-line">
-          <div class="ledger-col">
-            <span class="ledger-num">I</span>
-            <span class="ledger-key">FALLEN KINGDOM</span>
-          </div>
-          <div class="ledger-col">
-            <span class="ledger-num">12</span>
-            <span class="ledger-key">BOSS PATTERNS</span>
-          </div>
-          <div class="ledger-col">
-            <span class="ledger-num">&Oslash;</span>
-            <span class="ledger-key">SURVIVORS</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════
-         04. PROTAGONIST — THE WANDERER (재를 짊어진 자)
-    ═══════════════════════════════════════════════════════ -->
-    <section id="protagonist" class="section protagonist" data-tone="protagonist">
-      <div class="container">
-        <div class="split-editorial">
-          <!-- Left: Real-Time 3D Studio Stage -->
-          <div class="stage-column reveal-up">
-            <div class="tab-strip" role="tablist" aria-label="주인공 모델 전환">
-              <button type="button" class="tab-link active" role="tab" aria-selected="true" data-viewer-target="wanderer">
-                <span class="tab-idx">01</span>
-                <span>THE WANDERER</span>
-              </button>
-              <button type="button" class="tab-link" role="tab" aria-selected="false" data-viewer-target="sword-basic">
-                <span class="tab-idx">02</span>
-                <span>IRON GREATSWORD</span>
-              </button>
-            </div>
-            <div id="wandererViewer" class="viewer-canvas-host"></div>
-          </div>
-
-          <!-- Right: Box-Free Minimal Spec Sheet -->
-          <div class="spec-column reveal-up">
-            <span class="chapter-tag">PLAYABLE PROTAGONIST</span>
-            <h2 class="display-heading">THE WANDERER</h2>
-            <p class="kr-subtitle">재를 짊어진 자</p>
-            <div class="hairline-sep"></div>
-
-            <p class="editorial-copy" id="wandererDesc">
-              폐허가 된 발덴무어를 홀로 걷는 무명의 방랑 기사.
-              수많은 밤을 건너온 흑철 판금 갑주와 무거운 철제 대검은
-              그가 침묵의 왕좌를 향해 걸어온 유일한 증거다.
-            </p>
-
-            <!-- Ultra-Thin 1px Hairline Stat Gauges -->
-            <div class="hairline-stats" id="wandererStats" aria-label="방랑 기사 능력치">
-              <div class="hstat-row">
-                <div class="hstat-meta">
-                  <span class="hstat-name">STRENGTH <em>근력</em></span>
-                  <span class="hstat-val" data-stat-target="88">0</span>
-                </div>
-                <div class="hstat-rail">
-                  <div class="hstat-bar" data-width="88"></div>
-                </div>
-              </div>
-              <div class="hstat-row">
-                <div class="hstat-meta">
-                  <span class="hstat-name">ENDURANCE <em>지구력</em></span>
-                  <span class="hstat-val" data-stat-target="74">0</span>
-                </div>
-                <div class="hstat-rail">
-                  <div class="hstat-bar" data-width="74"></div>
-                </div>
-              </div>
-              <div class="hstat-row">
-                <div class="hstat-meta">
-                  <span class="hstat-name">AGILITY <em>민첩</em></span>
-                  <span class="hstat-val" data-stat-target="62">0</span>
-                </div>
-                <div class="hstat-rail">
-                  <div class="hstat-bar" data-width="62"></div>
-                </div>
-              </div>
-              <div class="hstat-row">
-                <div class="hstat-meta">
-                  <span class="hstat-name">WILLPOWER <em>의지</em></span>
-                  <span class="hstat-val" data-stat-target="95">0</span>
-                </div>
-                <div class="hstat-rail">
-                  <div class="hstat-bar" data-width="95"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Box-Free Hairline Specification Table -->
-            <dl class="spec-sheet" id="wandererSpecSheet">
-              <div class="spec-line">
-                <dt>CLASS</dt>
-                <dd>HEAVY KNIGHT</dd>
-              </div>
-              <div class="spec-line">
-                <dt>ARMAMENT</dt>
-                <dd>VALDENMOOR IRON GREATSWORD</dd>
-              </div>
-              <div class="spec-line">
-                <dt>DOCTRINE</dt>
-                <dd>JUST-PARRY &amp; COUNTER</dd>
-              </div>
-              <div class="spec-line">
-                <dt>POISE / MASS</dt>
-                <dd>HIGH POISE &middot; 14.8 KG</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════
-         05. BOSS ENCOUNTER — THE KNIGHT OF THE ABYSS [KILLING POINT]
-    ═══════════════════════════════════════════════════════ -->
-    <section id="boss" class="section boss" data-tone="boss" data-boss-phase="1">
-      <div class="container boss-shake-layer" id="bossShakeLayer">
-        <div class="boss-head reveal-up">
-          <span class="chapter-tag">CLIMAX ENCOUNTER &mdash; HP 2,000 &middot; POISE 120</span>
-          <h2 class="display-heading">THE KNIGHT OF THE ABYSS</h2>
-          <p class="kr-subtitle">심연의 기사 &mdash; 침묵의 왕좌를 지키는 자</p>
-
-          <!-- Minimal Architectural Phase Switch (Zero Rounded/Neon Boxes) -->
-          <div class="phase-switch" role="group" aria-label="보스 페이즈 전환">
-            <button type="button" class="phase-trigger active" id="btnPhase1" data-phase="1" aria-pressed="true">
-              <span class="phase-code">PHASE I</span>
-              <span class="phase-name">침묵의 수호자</span>
-            </button>
-            <span class="phase-divider" aria-hidden="true"></span>
-            <button type="button" class="phase-trigger" id="btnPhase2" data-phase="2" aria-pressed="false">
-              <span class="phase-code">PHASE II</span>
-              <span class="phase-name">심연의 화염 각성</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="boss-layout">
-          <!-- Dual Real-Time 3D Studio Stages (Boss + Gothic Relief Greatsword) -->
-          <div class="boss-stages reveal-up">
-            <div id="bossViewer" class="viewer-canvas-host boss-stage-main"></div>
-            <div id="abyssSwordViewer" class="viewer-canvas-host boss-stage-sword"></div>
-          </div>
-
-          <!-- Minimal Editorial Encounter Dossier -->
-          <div class="boss-dossier reveal-up">
-            <div class="vitality-strip">
-              <div class="vitality-top">
-                <span class="vitality-state" id="bossStateLabel">PHASE I &middot; SILENT GUARDIAN</span>
-                <span class="vitality-hp" id="bossHpReadout">2,000 / 2,000</span>
-              </div>
-              <div class="vitality-rail">
-                <div class="vitality-fill" id="bossHpFill"></div>
-                <span class="vitality-mark" aria-hidden="true"></span>
-              </div>
-            </div>
-
-            <span class="dossier-kicker" id="bossPhaseKicker">PHASE I &mdash; DISCIPLINED SWORDSMANSHIP</span>
-            <h3 class="dossier-heading" id="bossPhaseHeading">정교한 검술과 저스트 패리의 결투</h3>
-            <p class="editorial-copy" id="bossPhaseCopy">
-              1페이즈의 심연의 기사는 무거운 고딕 부조 대검을 절제된 궤적으로 휘두르며 간격을 지배한다.
-              전진 횡베기, 롤 캐치 찌르기, 0.7초 지연 엇박을 읽어 저스트 패리로 포이즈 120을 무너뜨리는 것이 공방의 핵심이다.
-            </p>
-
-            <div class="pattern-ledger" id="bossPatternLedger">
-              <div class="pattern-row">
-                <span class="pattern-idx">01</span>
-                <div class="pattern-content">
-                  <strong data-p1="Basic &amp; Triple Slash" data-p2="Rage Combo — 광폭화 6연타">Basic &amp; Triple Slash</strong>
-                  <p data-p1="일정한 박자의 3단 검격 — 저스트 패리 핵심 구간" data-p2="이속·공속 +25%, 공격력 +20% 각성 상태의 6연속 추격 난무">일정한 박자의 3단 검격 — 저스트 패리 핵심 구간</p>
-                </div>
-              </div>
-              <div class="pattern-row">
-                <span class="pattern-idx">02</span>
-                <div class="pattern-content">
-                  <strong data-p1="Thrust &amp; Dash Slash" data-p2="Ashen Blade Fire — 화염 인챈트">Thrust &amp; Dash Slash</strong>
-                  <p data-p1="6m 초고속 돌진 베기와 0.7초 지연 엇박 참격" data-p2="고딕 부조 대검 전체가 붉게 타오르며 원거리 화염 참격파 방출">6m 초고속 돌진 베기와 0.7초 지연 엇박 참격</p>
-                </div>
-              </div>
-              <div class="pattern-row">
-                <span class="pattern-idx">03</span>
-                <div class="pattern-content">
-                  <strong data-p1="Heavy Overhead &amp; Counter" data-p2="Ultimate Ashen Ruin — 잿빛 대파쇄">Heavy Overhead &amp; Counter</strong>
-                  <p data-p1="패링 불가 수직 강타와 십자 가드 즉시 리포스트" data-p2="체력 50% 이하 12패턴 해금 — 공중 부양 후 전장을 가르는 대파쇄 충격파">패링 불가 수직 강타와 십자 가드 즉시 리포스트</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════
-         06. COMBAT, UNITY ARCHITECTURE, THEATER TRAILER & DEMO
-    ═══════════════════════════════════════════════════════ -->
-    <section id="combat" class="section combat" data-tone="combat">
-      <div class="container">
-        <!-- A. Minimal Editorial 4-Pillar Accordion List -->
-        <div class="section-intro reveal-up">
-          <span class="chapter-tag">COMBAT DOCTRINE</span>
-          <h2 class="display-heading">DISCIPLINE OF ASH</h2>
-        </div>
-
-        <div class="pillar-list reveal-up" id="pillarList">
-          <article class="pillar-row active" tabindex="0">
-            <div class="pillar-head">
-              <span class="pillar-num">01</span>
-              <h3 class="pillar-title">JUST-PARRY</h3>
-              <span class="pillar-kr">찰나의 패리와 카운터</span>
-              <span class="pillar-plus" aria-hidden="true"></span>
-            </div>
-            <div class="pillar-body">
-              <p>공격 직전 0.2초의 윈도우에 맞춰 발동하는 저스트 패리로 적의 공세를 꺾고 히트스톱과 함께 치명적인 포이즈 파괴 반격을 꽂아 넣습니다.</p>
-            </div>
-          </article>
-
-          <article class="pillar-row" tabindex="0">
-            <div class="pillar-head">
-              <span class="pillar-num">02</span>
-              <h3 class="pillar-title">STAMINA</h3>
-              <span class="pillar-kr">극한의 자원 관리</span>
-              <span class="pillar-plus" aria-hidden="true"></span>
-            </div>
-            <div class="pillar-body">
-              <p>회피, 가드, 대검 강공격 모두 제한된 스태미나를 소모합니다. 20% 탈진 임계 구간을 넘기는 탐욕스러운 연타는 즉각 방어 붕괴로 이어집니다.</p>
-            </div>
-          </article>
-
-          <article class="pillar-row" tabindex="0">
-            <div class="pillar-head">
-              <span class="pillar-num">03</span>
-              <h3 class="pillar-title">BOSS AI</h3>
-              <span class="pillar-kr">12패턴 2페이즈 상태 머신</span>
-              <span class="pillar-plus" aria-hidden="true"></span>
-            </div>
-            <div class="pillar-body">
-              <p>거리, 쿨다운, 플레이어 입력에 반응하는 유한 상태 머신(FSM)이 12가지 공격 패턴을 동적으로 조합하며 체력 50% 이하에서 화염 각성을 전개합니다.</p>
-            </div>
-          </article>
-
-          <article class="pillar-row" tabindex="0">
-            <div class="pillar-head">
-              <span class="pillar-num">04</span>
-              <h3 class="pillar-title">EXPLORATION</h3>
-              <span class="pillar-kr">침묵의 회랑과 환경 서사</span>
-              <span class="pillar-plus" aria-hidden="true"></span>
-            </div>
-            <div class="pillar-body">
-              <p>대사를 배제한 발덴무어의 무너진 성채와 모닥불, 유물 문양의 배치를 통해 플레이어가 스스로 왕국 몰락의 진실을 읽어내도록 설계했습니다.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- B. Unity C# Architecture Hairline Tabs -->
-        <div class="unity-strip reveal-up">
-          <div class="unity-top">
-            <span class="chapter-tag">BUILT WITH UNITY 6 &mdash; C# CORE ARCHITECTURE</span>
-            <div class="unity-tab-bar" role="tablist" aria-label="Unity C# 핵심 시스템">
-              <button type="button" class="utab active" role="tab" aria-selected="true" data-sys="bossai">12-Pattern Boss FSM</button>
-              <button type="button" class="utab" role="tab" aria-selected="false" data-sys="camera">Lock-On Camera</button>
-              <button type="button" class="utab" role="tab" aria-selected="false" data-sys="combat">Stamina &amp; Just-Parry</button>
-              <button type="button" class="utab" role="tab" aria-selected="false" data-sys="hud">Custom Boss HUD</button>
-            </div>
-          </div>
-
-          <div class="unity-content-area">
-            <div class="upanel active" id="sys-bossai" role="tabpanel">
-              <div class="upanel-meta">
-                <h4>12-Pattern 2-Phase Boss AI State Machine</h4>
-                <p><code>BossController.cs</code>와 <code>BossPatternData.cs</code>로 HP 2,000 · 포이즈 120 스펙의 유한 상태 머신을 구현했습니다. 체력 50% 이하 도달 시 <code>AshenBossEmberSkin.cs</code>와 <code>AshenBladeFire.cs</code>가 동시 점화되며 Phase II 12패턴 테이블이 해금됩니다.</p>
-              </div>
-              <pre class="upanel-code"><code>// BossController.cs — Phase II Awakening
-if (_phase == BossPhase.Phase1 &amp;&amp; _hpRatio &lt;= 0.50f) {
-    _phase = BossPhase.Phase2;
-    _emberSkin.IgniteAbyssalEmbers();
-    _bladeFire.ActivatePhaseTwoFlame();
-    _patterns.UnlockPhaseTwoTable(); // 6 -&gt; 12 Patterns
-}</code></pre>
-            </div>
-
-            <div class="upanel" id="sys-camera" role="tabpanel">
-              <div class="upanel-meta">
-                <h4>Dynamic Lock-On Camera System</h4>
-                <p><code>LockOnSystem.cs</code>와 <code>CameraController.cs</code> 기반 구면 보간(Slerp) 락온 타겟팅을 구축했습니다. 거대한 보스의 도약 패턴에서도 타겟 가시성 레이캐스트와 동적 FOV 보정으로 시야 이탈을 방지합니다.</p>
-              </div>
-              <pre class="upanel-code"><code>// CameraController.cs + LockOnSystem.cs
-Vector3 focus = Vector3.Lerp(_player.position, _lockOn.Target.position, 0.42f);
-Quaternion rot = Quaternion.LookRotation(focus - _pivot.position);
-_pivot.rotation = Quaternion.Slerp(_pivot.rotation, rot, Time.deltaTime * lockSlerp);</code></pre>
-            </div>
-
-            <div class="upanel" id="sys-combat" role="tabpanel">
-              <div class="upanel-meta">
-                <h4>Stamina &amp; Just-Parry Combat System</h4>
-                <p><code>PlayerController.cs</code>, <code>Hitbox.cs</code>, <code>HitStopController.cs</code>로 프레임 정밀 패리 윈도우와 20% 탈진 커브를 구현했습니다. 패리 성공 시 히트스톱, 스태미나 회복, 보스 그로기 전이를 연계합니다.</p>
-              </div>
-              <pre class="upanel-code"><code>// PlayerController.cs + HitStopController.cs
-if (_isGuardActive &amp;&amp; _guardElapsed &lt;= parryWindowSec) {
-    HitStopController.Instance.Freeze(0.08f);
-    RestoreStamina(hit.staminaCost * 0.65f);
-    hit.attacker.ApplyPoiseDamage(parryPoiseBreak);
-}</code></pre>
-            </div>
-
-            <div class="upanel" id="sys-hud" role="tabpanel">
-              <div class="upanel-meta">
-                <h4>Custom Boss Fight HUD &amp; Delayed Trail</h4>
-                <p><code>BossFightHUD.cs</code>와 <code>BossEntranceUI.cs</code>를 통해 0.45초 지연 감소 잔상 체력 바, 스태미나 20% 탈진 마크, 보스 진입 시네마틱 레터박스를 이벤트 기반 무할당 아키텍처로 구현했습니다.</p>
-              </div>
-              <pre class="upanel-code"><code>// BossFightHUD.cs — Delayed Damage Trail
-public void OnBossDamaged(float normalizedHp) {
-    _instantFill.fillAmount = normalizedHp;
-    _trailDelayTimer = 0.45f;
-    if (normalizedHp &lt;= 0.50f) ApplyAbyssalFlameTheme();
-}</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <!-- C. 90s Full Official Trailer — Cinematic Letterbox Theater -->
-        <div id="trailer" class="theater-block reveal-up">
-          <div class="theater-head">
-            <span class="chapter-tag">OFFICIAL TRAILER &mdash; 01:30 FULL CAPTURE</span>
-            <span class="theater-note">THEATER MODE &middot; HERO VIDEO AUTO-PAUSES</span>
-          </div>
-
-          <div class="theater-stage">
-            <video
-              id="theaterVideo"
-              class="theater-video"
-              data-src="assets/trailer-full.mp4"
-              controls
-              playsinline
-              preload="none"
-            ></video>
-
-            <div class="theater-veil" id="theaterOverlay">
-              <button type="button" class="theater-play" id="theaterPlayBtn" aria-label="공식 트레일러 재생">
-                <span class="theater-play-icon" aria-hidden="true">&#9654;</span>
-                <span class="theater-play-label">PLAY OFFICIAL TRAILER</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- D. Playable Demo (Windows PC) Minimal Strip -->
-        <div id="demo-download" class="demo-strip reveal-up">
-          <div class="demo-info">
-            <span class="chapter-tag">PLAYABLE BUILD &mdash; WINDOWS 64-BIT</span>
-            <h3 class="demo-heading">PLAYABLE DEMO (WINDOWS PC)</h3>
-            <p class="editorial-copy">
-              발덴무어 폐허 진입부터 심연의 기사 2페이즈 보스 결투까지 직접 플레이할 수 있는 졸업작품 PC 데모 빌드.
-            </p>
-          </div>
-
-          <dl class="demo-specs">
-            <div><dt>VERSION</dt><dd>v0.9.4 Demo Build</dd></div>
-            <div><dt>OS / API</dt><dd>Windows 10 / 11 &middot; DirectX 11</dd></div>
-            <div><dt>CPU / GPU</dt><dd>i5-10400 &middot; GTX 1660 / RTX 2060</dd></div>
-            <div><dt>MEMORY</dt><dd>16 GB RAM &middot; Gamepad Supported</dd></div>
-          </dl>
-
-          <div class="demo-action">
-            <a
-              href="https://github.com/dudqls0296-blip/ASHEN-THRONE/releases/latest"
-              class="cta-line cta-line-primary"
-              id="demoDownloadBtn"
-              data-download-url="https://github.com/dudqls0296-blip/ASHEN-THRONE/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>DOWNLOAD DEMO .ZIP</span>
-              <span aria-hidden="true">&#8595;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════
-         07. CREDITS & DEVELOPER PORTFOLIO BRIDGE
-    ═══════════════════════════════════════════════════════ -->
-    <section id="credits" class="section credits" data-tone="credits">
-      <div class="container credits-editorial">
-        <span class="chapter-tag reveal-up">PRODUCTION CREDITS</span>
-        <h2 class="display-heading reveal-up">ASHEN THRONE</h2>
-
-        <div class="credits-rows reveal-up">
-          <div class="credit-item">
-            <span class="credit-role">DEVELOPER</span>
-            <strong class="credit-val">김영빈 <em>KIM YOUNG-BIN</em></strong>
-          </div>
-          <div class="credit-item">
-            <span class="credit-role">DEPARTMENT</span>
-            <strong class="credit-val">인덕대학교 게임&amp;VR콘텐츠디자인학과</strong>
-          </div>
-          <div class="credit-item">
-            <span class="credit-role">PIPELINE</span>
-            <strong class="credit-val">Unity &middot; Maya &middot; ZBrush &middot; Substance 3D</strong>
-          </div>
-        </div>
-
-        <div class="portfolio-cta-wrap reveal-up">
-          <a
-            href="https://dudqls0296-blip.github.io/YY/"
-            class="cta-line cta-line-gold"
-            id="portfolioBridgeBtn"
-            data-portfolio-url="https://dudqls0296-blip.github.io/YY/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>VIEW DEVELOPER PORTFOLIO &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-shell">
-      <span>ASHEN THRONE &mdash; INDUK UNIVERSITY GRADUATION PROJECT</span>
-      <span>&copy; 2026 KIM YOUNG-BIN</span>
+  <!-- ═══ CHARACTERS ═══ -->
+  <header class="x-sec x-head x-head--solo rv" id="characters"><p class="x-label">Characters</p><h2 class="x-h2">왕좌를 향한 두 개의 검</h2></header>
+<section id="character" class="stage stage--right">
+    <div class="stage-art stage-art--figure"><img src="assets/img/bust-wanderer.jpg" alt="방랑 기사, 투구를 45도로 돌린 클로즈업" /></div>
+    <div class="stage-copy">
+      <p class="stage-kicker">Player</p>
+      <h2 class="stage-title">The<br/>Wanderer</h2>
+      <p class="stage-text">재 속에서 깨어난 이름 없는 기사.<br/>철 대검 한 자루를 끌고, 침묵한 왕좌를 향해 걷는다.</p>
+      <button type="button" class="stage-link" data-studio="wanderer">3D로 돌려 보기</button>
     </div>
+  </section>
+
+  <section id="boss" class="stage x-boss" data-phase="1">
+    <div class="stage-art stage-art--figure x-swap">
+      <img src="assets/img/bust-abyss-p1.jpg" alt="심연의 기사 1페이즈 클로즈업" class="is-on" data-art="1" />
+      <img src="assets/img/bust-abyss-p2.jpg" alt="심연의 기사 2페이즈, 갑주 틈으로 불씨가 번진다" data-art="2" />
+    </div>
+    <div class="stage-copy">
+      <p class="stage-kicker">Boss</p>
+      <h2 class="stage-title">Knight of<br/>the Abyss</h2>
+      <div class="x-phase" role="tablist" aria-label="보스 페이즈">
+        <button class="x-phase-btn is-on" role="tab" aria-selected="true" data-phase="1">I · 침묵의 수호자</button>
+        <button class="x-phase-btn" role="tab" aria-selected="false" data-phase="2">II · 심연의 화염</button>
+      </div>
+      <p class="stage-text" data-act="1">침묵한 왕좌를 지키는 마지막 기사.<br/>절제된 대검으로 간격을 지배한다. 박자를 읽고, 패리로 체간을 무너뜨려라.</p>
+      <p class="stage-text" data-act="2" hidden>체력이 절반 아래로 떨어지는 순간 각성한다.<br/>갑주가 잉걸불처럼 달아오르고, 모든 검격이 빨라진다.</p>
+      <button type="button" class="stage-link" data-studio="boss">3D로 돌려 보기</button>
+    </div>
+  </section>
+
+  <!-- ═══ ARMORY — studio turntable ═══ -->
+  <section id="armory" class="section section-dark x-armory">
+    <header class="x-head rv"><p class="x-label">Armory</p><h2 class="x-h2">무기고</h2><p class="x-head-sub">이미지를 누르면 3D 모델로 바뀝니다. 끌어서 돌려 보세요.</p></header>
+    <div class="x-studio">
+      <div class="x-studio-stage" id="studioStage" data-mode="poster">
+        <img class="x-studio-poster" id="studioPoster" src="assets/img/studio-shadowfang.jpg" alt="Shadowfang" />
+        <canvas id="studioCanvas" aria-label="3D 모델 — 끌어서 회전"></canvas>
+        <button class="x-studio-hit" id="studioHit" type="button" aria-label="3D로 돌려 보기"></button>
+        <div class="x-studio-name"><span class="section-eyebrow" id="studioType">보스 무기</span><h3 id="studioName">SHADOWFANG</h3><p id="studioDesc">고딕 부조가 새겨진 심연의 기사의 대검. 각성하면 손잡이에서 칼끝까지 불이 번져 오른다.</p></div>
+        <div class="x-studio-hint" id="studioHint"><i></i><span>클릭해서 돌려 보기</span></div>
+        <div class="x-studio-tools">
+          <button type="button" class="x-chip" id="studioAuto">회전</button>
+          <button type="button" class="x-chip" id="studioReset">초기화</button>
+          <button type="button" class="x-chip" id="studioBack">이미지</button>
+        </div>
+        <p class="x-studio-loading" id="studioLoading">불러오는 중</p>
+        
+      </div>
+      <ul class="x-slots" role="tablist" aria-label="Relics">
+        <li><button type="button" class="x-slot is-on" data-key="abyssSword" role="tab" aria-selected="true"><img src="assets/img/studio-shadowfang.jpg" alt="" /><span><small>보스 무기</small>SHADOWFANG</span></button></li>
+        <li><button type="button" class="x-slot" data-key="greatsword" role="tab" aria-selected="false"><img src="assets/img/studio-greatsword.jpg" alt="" /><span><small>플레이어 무기</small>IRON GREATSWORD</span></button></li>
+        <li><button type="button" class="x-slot" data-key="boss" role="tab" aria-selected="false"><img src="assets/img/studio-boss.jpg" alt="" /><span><small>보스</small>KNIGHT OF THE ABYSS</span></button></li>
+        <li><button type="button" class="x-slot" data-key="wanderer" role="tab" aria-selected="false"><img src="assets/img/studio-wanderer.jpg" alt="" /><span><small>플레이어</small>THE WANDERER</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ MEDIA ═══ -->
+  <section id="media" class="x-sec x-media">
+    <header class="x-head rv"><p class="x-label">Media</p><h2 class="x-h2">미디어</h2></header>
+    <div class="x-tabs" role="tablist" aria-label="미디어 분류">
+      <button type="button" class="is-on" role="tab" aria-selected="true" data-filter="all">전체</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="shot">스크린샷</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="art">키 아트</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="video">영상</button>
+    </div>
+    <ul class="x-grid rv" id="mediaGrid">
+      <li class="x-m x-m--video" data-cat="video"><button type="button" data-trailer aria-label="공식 트레일러 재생"><img src="assets/shots/trailer-title-t.jpg" alt="" loading="lazy" /><i class="x-m-play"></i><span>공식 트레일러</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-02.jpg" aria-label="섀도우팽 크게 보기"><img src="assets/shots/thumb-02.jpg" alt="섀도우팽" loading="lazy" /><span>섀도우팽</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-03.jpg" aria-label="심연의 기사 크게 보기"><img src="assets/shots/thumb-03.jpg" alt="심연의 기사" loading="lazy" /><span>심연의 기사</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-05.jpg" aria-label="심연의 화염 크게 보기"><img src="assets/shots/thumb-05.jpg" alt="심연의 화염" loading="lazy" /><span>심연의 화염</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-06.jpg" aria-label="방랑자 크게 보기"><img src="assets/shots/thumb-06.jpg" alt="방랑자" loading="lazy" /><span>방랑자</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-07.jpg" aria-label="폐허의 복도 크게 보기"><img src="assets/shots/thumb-07.jpg" alt="폐허의 복도" loading="lazy" /><span>폐허의 복도</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-08.jpg" aria-label="수호자 크게 보기"><img src="assets/shots/thumb-08.jpg" alt="수호자" loading="lazy" /><span>수호자</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-09.jpg" aria-label="불타는 검 크게 보기"><img src="assets/shots/thumb-09.jpg" alt="불타는 검" loading="lazy" /><span>불타는 검</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-10.jpg" aria-label="각성 크게 보기"><img src="assets/shots/thumb-10.jpg" alt="각성" loading="lazy" /><span>각성</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-11.jpg" aria-label="모닥불 크게 보기"><img src="assets/shots/thumb-11.jpg" alt="모닥불" loading="lazy" /><span>모닥불</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-04.jpg" aria-label="검을 든 기사 크게 보기"><img src="assets/shots/thumb-04.jpg" alt="검을 든 기사" loading="lazy" /><span>검을 든 기사</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-12.jpg" aria-label="잿불 크게 보기"><img src="assets/shots/thumb-12.jpg" alt="잿불" loading="lazy" /><span>잿불</span></button></li>
+      <li class="x-m" data-cat="shot"><button type="button" class="media-item" data-src="assets/shots/shot-01.jpg" aria-label="발덴무어 크게 보기"><img src="assets/shots/thumb-01.jpg" alt="발덴무어" loading="lazy" /><span>발덴무어</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/key-shadowfang.jpg" aria-label="키 아트 · 섀도우팽 크게 보기"><img src="assets/shots/t-key-shadowfang.jpg" alt="키 아트 · 섀도우팽" loading="lazy" /><span>키 아트 · 섀도우팽</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/key-shadowfang-ember.jpg" aria-label="키 아트 · 불타는 섀도우팽 크게 보기"><img src="assets/shots/t-key-shadowfang-ember.jpg" alt="키 아트 · 불타는 섀도우팽" loading="lazy" /><span>키 아트 · 불타는 섀도우팽</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/key-greatsword.jpg" aria-label="키 아트 · 철 대검 크게 보기"><img src="assets/shots/t-key-greatsword.jpg" alt="키 아트 · 철 대검" loading="lazy" /><span>키 아트 · 철 대검</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/bust-wanderer.jpg" aria-label="방랑자 크게 보기"><img src="assets/shots/t-bust-wanderer.jpg" alt="방랑자" loading="lazy" /><span>방랑자</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/bust-abyss-p1.jpg" aria-label="심연의 기사 크게 보기"><img src="assets/shots/t-bust-abyss-p1.jpg" alt="심연의 기사" loading="lazy" /><span>심연의 기사</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/bust-abyss-p2.jpg" aria-label="심연의 기사 · 각성 크게 보기"><img src="assets/shots/t-bust-abyss-p2.jpg" alt="심연의 기사 · 각성" loading="lazy" /><span>심연의 기사 · 각성</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/studio-shadowfang.jpg" aria-label="렌더 · 섀도우팽 크게 보기"><img src="assets/shots/t-studio-shadowfang.jpg" alt="렌더 · 섀도우팽" loading="lazy" /><span>렌더 · 섀도우팽</span></button></li>
+      <li class="x-m" data-cat="art"><button type="button" class="media-item" data-src="assets/img/studio-boss.jpg" aria-label="렌더 · 심연의 기사 크게 보기"><img src="assets/shots/t-studio-boss.jpg" alt="렌더 · 심연의 기사" loading="lazy" /><span>렌더 · 심연의 기사</span></button></li>
+    </ul>
+  </section>
+
+  <!-- ═══ GAME INFO ═══ -->
+  <section id="info" class="x-sec x-info">
+    <div class="x-info-inner rv">
+      <div class="x-info-brand">
+        <p class="x-info-logo"><span>ASHEN</span><span>THRONE</span></p>
+        <p class="x-info-ko">잿빛 왕좌</p>
+        <div class="x-info-cta">
+          <button type="button" class="x-btn x-btn--ember" data-trailer><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" /></svg><span>트레일러 보기</span></button>
+          <a class="x-btn" id="demoBtn" data-demo-url="" href="#info" hidden><span>PC 데모 다운로드</span></a>
+          <a class="x-btn" id="portfolioBtn" data-url="" href="#info" target="_blank" rel="noopener" hidden><span>개발자 포트폴리오</span></a>
+        </div>
+      </div>
+      <dl class="x-spec">
+        <div><dt>타이틀</dt><dd>잿빛 왕좌 (ASHEN THRONE)</dd></div>
+        <div><dt>장르</dt><dd>다크 판타지 소울라이크 액션</dd></div>
+        <div><dt>플랫폼</dt><dd>PC</dd></div>
+        <div><dt>출시</dt><dd>2026년 예정</dd></div>
+        <div><dt>플레이 인원</dt><dd>1인</dd></div>
+        <div><dt>엔진</dt><dd>Unity 6 · HDRP</dd></div>
+        <div><dt>개발</dt><dd>김영빈</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer id="footer" class="x-footer">
+    <a href="#hero" class="x-footer-logo" aria-label="맨 위로"><span>ASHEN</span><span>THRONE</span></a>
+    <nav class="x-footer-nav" aria-label="바닥글 메뉴"><a href="#about">소개</a><a href="#trailer">트레일러</a><a href="#gameplay">게임플레이</a><a href="#character">캐릭터</a><a href="#armory">무기고</a><a href="#media">미디어</a></nav>
+    <p class="x-footer-copy">© 2026 Kim Young-bin. All rights reserved.<br/>ASHEN THRONE 및 관련 이미지, 영상, 3D 모델의 저작권은 개발자에게 있습니다.</p>
   </footer>
 
-  <!-- Fullscreen Theater Modal (Triggered by Hero WATCH TRAILER) -->
-  <div class="modal" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-backdrop" id="trailerModalBackdrop"></div>
-    <div class="modal-frame">
-      <div class="modal-bar">
-        <span id="modalTitle">ASHEN THRONE &mdash; OFFICIAL TRAILER</span>
-        <button type="button" class="modal-close" id="trailerModalClose" aria-label="닫기">CLOSE &times;</button>
-      </div>
-      <div class="modal-screen">
-        <video
-          id="modalVideo"
-          class="modal-video"
-          data-src="assets/trailer-full.mp4"
-          controls
-          playsinline
-          preload="none"
-        ></video>
-      </div>
-    </div>
+
+  <canvas id="ashCanvas" aria-hidden="true"></canvas>
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&#10005;</button>
+    <div class="lightbox-inner"><img src="" alt="" id="lightboxImg" /></div>
   </div>
 
-  <script type="module" src="main.js"></script>
+  <!-- trailer modal -->
+  <div class="x-modal" id="xModal" hidden>
+    <button class="lightbox-close" type="button" data-xclose>&#10005;</button>
+    <div class="x-modal-body"><video id="xModalVideo" controls playsinline preload="none" poster="assets/shots/trailer-title.jpg"><source src="assets/trailer-full.mp4" type="video/mp4" /></video></div>
+  </div>
+
+  <!-- 3D relic vault -->
+  <div class="x-vault" id="vault" hidden>
+    <div class="x-vault-stage">
+      <canvas id="relicCanvas" aria-label="3D model — drag to rotate"></canvas>
+      <div class="trailer-corner tl"></div><div class="trailer-corner tr"></div><div class="trailer-corner bl"></div><div class="trailer-corner br"></div>
+      <p class="x-vault-status" id="relicStatus">불러오는 중</p>
+    </div>
+    <aside class="x-vault-side">
+      <div class="section-eyebrow">RELIC VAULT</div>
+      <ul class="x-vault-list">
+        <li><button type="button" class="x-relic" data-relic="wanderer"><small>플레이어</small>THE WANDERER</button></li>
+        <li><button type="button" class="x-relic" data-relic="greatsword"><small>플레이어 무기</small>IRON GREATSWORD</button></li>
+        <li><button type="button" class="x-relic" data-relic="boss"><small>보스</small>KNIGHT OF THE ABYSS</button></li>
+        <li><button type="button" class="x-relic" data-relic="abyssSword"><small>보스 무기</small>SHADOWFANG</button></li>
+      </ul>
+      <div class="x-vault-controls" id="relicControls"></div>
+      <p class="x-vault-hint">DRAG TO ROTATE</p>
+    </aside>
+    <button class="lightbox-close" type="button" data-vclose>&#10005;</button>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
